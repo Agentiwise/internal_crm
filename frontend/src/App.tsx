@@ -8,6 +8,7 @@ import { MerchantList, MerchantDetail } from '@/features/merchants'
 import { TicketList } from '@/features/tickets'
 import { TaskList } from '@/features/tasks'
 import { TooltipProvider } from '@/shared/components/ui/tooltip'
+import { ProtectedRoute } from '@/shared/components/ProtectedRoute'
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -30,7 +31,7 @@ function App() {
               <Route path="/login" element={<Login />} />
 
               {/* Protected routes */}
-              <Route element={<MainLayout />}>
+              <Route element={<ProtectedRoute><MainLayout /></ProtectedRoute>}>
                 <Route path="/" element={<Dashboard />} />
                 <Route path="/merchants" element={<MerchantList />} />
                 <Route path="/merchants/:merchantId" element={<MerchantDetail />} />

@@ -83,7 +83,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const { data, error } = await supabase.auth.signInWithPassword({ email, password })
 
     if (data.user) {
-      setUser(data.user)
+      setUser(data.user as AuthUser)
     }
 
     if (error) {

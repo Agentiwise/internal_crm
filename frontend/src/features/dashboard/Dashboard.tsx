@@ -35,7 +35,7 @@ export function Dashboard() {
     queryFn: async () => {
       const { data, error } = await supabase.rpc('get_dashboard_stats')
       if (error) throw error
-      return data as DashboardStats
+      return data as unknown as DashboardStats
     },
   })
 
@@ -46,7 +46,7 @@ export function Dashboard() {
       const { data, error } = await supabase
         .from('tasks')
         .select('*, merchants(merchant_name)')
-        .eq('assigned_to', profile?.id)
+        .eq('assigned_to', profile!.id)
         .neq('status', 'completed')
         .is('deleted_at', null)
         .order('due_date', { ascending: true, nullsFirst: false })

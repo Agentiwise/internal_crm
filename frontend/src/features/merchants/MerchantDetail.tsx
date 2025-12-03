@@ -8,10 +8,16 @@ import { TransactionsTab } from './components/tabs/TransactionsTab'
 import { TasksTab } from './components/tabs/TasksTab'
 import { ContactsTab } from './components/tabs/ContactsTab'
 import { MessageSquare, Ticket, CreditCard, CheckSquare, Users } from 'lucide-react'
+import type { Contact, Merchant } from '@/lib/database.types'
+
+interface MerchantDetails extends Merchant {
+  contacts: Contact[]
+}
 
 export function MerchantDetail() {
   const { merchantId } = useParams<{ merchantId: string }>()
-  const { data: merchant, isLoading } = useMerchant(merchantId)
+  const { data: merchantData, isLoading } = useMerchant(merchantId)
+  const merchant = merchantData as MerchantDetails | undefined
 
   return (
     <div className="p-6 space-y-6">

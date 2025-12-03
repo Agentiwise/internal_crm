@@ -248,7 +248,7 @@ describe('useTasks hooks', () => {
         wrapper: createWrapper(),
       })
 
-      result.current.mutate({ title: 'Test' })
+      result.current.mutate({ title: 'Test', merchant_id: 'test-merchant-id' })
 
       await waitFor(() => {
         expect(result.current.isError).toBe(true)

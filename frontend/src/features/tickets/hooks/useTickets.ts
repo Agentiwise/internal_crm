@@ -1,6 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { supabase } from '@/lib/supabase'
-import type { SupportTicket, TicketStatus } from '@/lib/database.types'
+import type { SupportTicket, TablesInsert, TablesUpdate } from '@/lib/database.types'
 
 interface SearchTicketsParams {
   status?: string
@@ -98,7 +98,7 @@ export function useTicket(ticketId: string | undefined) {
           assigned_user:users!support_tickets_assigned_to_fkey(id, full_name, email),
           created_user:users!support_tickets_created_by_fkey(id, full_name, email)
         `)
-        .eq('id', ticketId)
+        .eq('id', ticketId!)
         .single()
 
       if (error) throw error
@@ -112,7 +112,7 @@ export function useCreateTicket() {
   const queryClient = useQueryClient()
 
   return useMutation({
-    mutationFn: async (ticket: Partial<SupportTicket>) => {
+    mutationFn: async (ticket: TablesInsert<'support_tickets'>) => {
       const { data, error } = await supabase
         .from('support_tickets')
         .insert(ticket)
@@ -131,7 +131,7 @@ export function useUpdateTicket() {
   const queryClient = useQueryClient()
 
   return useMutation({
-    mutationFn: async ({ id, ...updates }: Partial<SupportTicket> & { id: string }) => {
+    mutationFn: async ({ id, ...updates }: TablesUpdate<'support_tickets'> & { id: string }) => {
       const { data, error } = await supabase
         .from('support_tickets')
         .update(updates)
@@ -156,7 +156,8 @@ export function useTicketComments(ticketId: string | undefined) {
       const { data, error } = await supabase
         .from('activities')
         .select('*, users:created_by(full_name)')
-        .eq('ticket_id', ticketId!)
+        .eq('related_entity_id', ticketId!)
+        .eq('related_entity_type', 'ticket')
         .order('created_at', { ascending: true })
 
       if (error) throw error

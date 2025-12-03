@@ -1,7 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { supabase } from '@/lib/supabase'
 import { useAuth } from '@/features/auth/AuthContext'
-import type { Task } from '@/lib/database.types'
+import type { Task, TablesInsert, TablesUpdate } from '@/lib/database.types'
 
 interface SearchTasksParams {
   status?: string
@@ -24,7 +24,7 @@ export function useMyTasks(params: SearchTasksParams = {}) {
           merchants(id, merchant_name),
           assigned_user:users!tasks_assigned_to_fkey(full_name)
         `, { count: 'exact' })
-        .eq('assigned_to', profile?.id)
+        .eq('assigned_to', profile!.id)
         .is('deleted_at', null)
         .order('due_date', { ascending: true, nullsFirst: false })
 
@@ -67,7 +67,7 @@ export function useTask(taskId: string | undefined) {
           merchants(id, merchant_name, merchant_id),
           assigned_user:users!tasks_assigned_to_fkey(id, full_name, email)
         `)
-        .eq('id', taskId)
+        .eq('id', taskId!)
         .single()
 
       if (error) throw error
@@ -81,7 +81,7 @@ export function useCreateTask() {
   const queryClient = useQueryClient()
 
   return useMutation({
-    mutationFn: async (task: Partial<Task>) => {
+    mutationFn: async (task: TablesInsert<'tasks'>) => {
       const { data, error } = await supabase
         .from('tasks')
         .insert(task)
@@ -102,7 +102,7 @@ export function useUpdateTask() {
   const queryClient = useQueryClient()
 
   return useMutation({
-    mutationFn: async ({ id, ...updates }: Partial<Task> & { id: string }) => {
+    mutationFn: async ({ id, ...updates }: TablesUpdate<'tasks'> & { id: string }) => {
       const { data, error } = await supabase
         .from('tasks')
         .update(updates)

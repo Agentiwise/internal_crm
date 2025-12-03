@@ -264,7 +264,7 @@ describe('useTickets hooks', () => {
         wrapper: createWrapper(),
       })
 
-      result.current.mutate({ subject: 'Test' })
+      result.current.mutate({ subject: 'Test', merchant_id: 'test-merchant-id' })
 
       await waitFor(() => {
         expect(result.current.isError).toBe(true)

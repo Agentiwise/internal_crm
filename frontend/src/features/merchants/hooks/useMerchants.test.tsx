@@ -224,7 +224,7 @@ describe('useMerchants hooks', () => {
         wrapper: createWrapper(),
       })
 
-      result.current.mutate({ merchant_name: 'Test' })
+      result.current.mutate({ merchant_name: 'Test', merchant_id: 'test-id' })
 
       await waitFor(() => {
         expect(result.current.isError).toBe(true)
